@@ -156,8 +156,9 @@ import {
         cloudwatchLogsRetention: logs.RetentionDays.ONE_MONTH,
         preferredMaintenanceWindow: props.preferredMaintenanceWindow,
         instanceIdentifierBase: props.dbName,
-        writer: rds.ClusterInstance.provisioned('writer',
-            { instanceType: instanceType }),
+        writer: rds.ClusterInstance.serverlessV2('writer'),
+        serverlessV2MinCapacity: 0.5,
+        serverlessV2MaxCapacity: 2,
         vpc: vpc,    
         vpcSubnets: {
             subnets : isolated_subnets
